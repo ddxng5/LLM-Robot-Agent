@@ -61,15 +61,9 @@
 
 &nbsp;&nbsp;처음에는 매 사이클마다 LLM에게 "다음에 할 행동 하나"를 물었는데, 큐브 하나를 옮기는 데도 LLM 왕복이 여러 번 생겼다. 그래서 LLM은 **전략·복구 판단**(`next_action`, `batch_limit`)만 JSON으로 내리고, 실제 이동·집기·놓기·검증은 코드(executor)가 배치 단위로 반복하도록 역할을 나눴다.
 
-```mermaid
-flowchart LR
-    O["Observe<br/>scene_state"] --> R{"직전 결정 재사용 가능?<br/>navigate_to_cube + 남은 큐브"}
-    R -- 예 --> E
-    R -- 아니오 --> LLM["LLM 결정<br/>JSON"] --> V{"parse · validate"}
-    V -- 재시도 초과 --> FB["fallback_decision"] --> E
-    V -- 통과 --> E["Executor batch<br/>navigate → pick → place → verify"]
-    E --> M["AgentMemory 갱신"] --> O
-```
+<p align="center">
+  <img width="800" src="./docs/images/level0-architecture.png" alt="Level 0 에이전트 구조도">
+</p>
 
 #### 2. 동작 흐름
 
